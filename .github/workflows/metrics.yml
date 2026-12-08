@@ -1,0 +1,55 @@
+
+name: Update README Metrics
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-metrics:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Create metrics directory
+      - name: Create metrics directory
+        run: mkdir -p assets/metrics
+
+      # 3. Generate GitHub Profile Stats
+      - name: Fetch GitHub Profile Stats
+        run: |
+          curl -fsSL \
+            "https://github-readme-stats-omega-gold.vercel.app/api?username=vaibhsh17&theme=github_dark&show_icons=true&hide=contribs&include_all_commits=true&count_private=true&bg_color=00000000&hide_border=true" \
+            -o assets/metrics/profile_stats.svg
+
+      # 4. Generate Most Used Languages
+      - name: Fetch GitHub Language Stats
+        run: |
+          curl -fsSL \
+            "https://github-readme-stats-omega-gold.vercel.app/api/top-langs/?username=vaibhsh17&theme=github_dark&layout=compact&langs_count=8&count_private=true&bg_color=00000000&hide_border=true" \
+            -o assets/metrics/language_stats.svg
+
+      # 5. Replace Rank Letter with Star
+      - name: Replace Rank Letter with Star
+        run: |
+          perl -0777 -pi -e 's/(data-testid="level-rank-icon">\s*)[A-Z+]+(\s*<\/text>)/${1}★${2}/g' assets/metrics/profile_stats.svg
+
+      # 6. Replace Rank Title with Star
+      - name: Replace Rank Title
+        run: |
+          sed -i 's/Rank: [A-Z+]\+/Rank: ★/g' assets/metrics/profile_stats.svg
+
+      # 7. Commit Updated Metrics
+      - name: Commit Updated Metrics
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore(metrics): update GitHub profile stats"
+          file_pattern: assets/metrics/*.svg
