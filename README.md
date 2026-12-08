@@ -26,7 +26,7 @@ I build practical software projects to strengthen my programming skills, explore
 
 ### 📊 Vaibhav's GitHub Stats
 
-<img src="./profile/stats.svg" width="100%" alt="Vaibhav's GitHub Stats"/>
+<img src="https://github-stats-extended.vercel.app/api?username=vaibhsh17&show_icons=true&theme=github_dark" width="100%"/>
 
 </td>
 <td width="50%">
