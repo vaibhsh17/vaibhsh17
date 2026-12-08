@@ -24,20 +24,20 @@ I build practical software projects to strengthen my programming skills, explore
 <tr>
 <td width="50%">
 
-### 📊 Vaibhav's GitHub Stats
+### 📷 Activity Snapshots :
 
-<img src="https://github-stats-extended.vercel.app/api?username=vaibhsh17&show_icons=true&theme=github_dark&rank_icon=github" width="100%"/>
-
-</td>
-<td width="50%">
-
-### 💻 Most Used Languages
-
-<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=vaibhsh17&layout=compact&langs_count=6&theme=github_dark" width="100%" alt="Most Used Languages"/>
-
-</td>
-</tr>
-</table>
+<div align="center">
+    <table>
+        <tr>
+            <td align="center" width="50%">
+                <img src="assets/metrics/profile_stats.svg" width="100%" alt="GitHub Profile Stats"/>
+            </td>
+            <td align="center" width="50%">
+                <img src="assets/metrics/language_stats.svg" width="100%" alt="Most Used Languages"/>
+            </td>
+        </tr>
+    </table>
+</div>
 
 ### 🫴 Get in touch
 
